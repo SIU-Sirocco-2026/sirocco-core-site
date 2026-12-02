@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.000
+[Nhạc điện tử]
+
+00:00:01.000 --> 00:00:04.000
+Sirocco Core. Một lõi, nhiều ứng dụng.
+
+00:00:04.000 --> 00:00:06.500
+SchoolOps và Eco-Track kết nối qua API.
+
+00:00:06.500 --> 00:00:10.000
+Core dùng chung định danh, BPMN, bản ghi và kiểm dịch tệp.
+
+00:00:10.000 --> 00:00:13.600
+Tệp vào vùng cách ly. ClamAV quét trước khi chuyển vùng.
+
+00:00:13.600 --> 00:00:17.000
+Core đọc lại tệp sạch rồi cấp biên nhận có mã băm SHA-256.
+
+00:00:17.000 --> 00:00:18.900
+Phản hồi HTTP bị gián đoạn.
+
+00:00:18.900 --> 00:00:22.000
+Tra trạng thái bằng cùng operationId để đối soát kết quả.
+
+00:00:22.000 --> 00:00:24.500
+Ghi hình công cụ tích hợp của Sirocco Core.
+
+00:00:24.500 --> 00:00:29.000
+Chọn dịch vụ, nhận quyền và xác minh kết nối.
+
+00:00:29.000 --> 00:00:31.500
+[Nhạc lên cao]
+
+00:00:31.500 --> 00:00:35.000
+Khám phá kiến trúc và chạy thử Sirocco Core từ mã nguồn.

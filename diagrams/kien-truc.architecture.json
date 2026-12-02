@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Kiến trúc Sirocco Core",
+    "output": "kien-truc.html",
+    "quality_profile": "showcase",
+    "visual_preset": "editorial",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/SIU-Sirocco-2026/sirocco-core.git",
+      "revision": "7536585fd353cde3d7873576f87f53a23e0ee342",
+      "link_mode": "web"
+    },
+    "views": [
+      {
+        "id": "connect",
+        "label": "Kết nối ứng dụng",
+        "focus": [
+          "schoolops",
+          "ecotrack",
+          "gateway",
+          "api"
+        ],
+        "note": "Hai backend dùng cùng Gateway, với credential và phạm vi riêng."
+      },
+      {
+        "id": "signin",
+        "label": "Đăng nhập OIDC",
+        "focus": [
+          "schoolops",
+          "ecotrack",
+          "keycloak",
+          "api"
+        ],
+        "note": "OIDC xác thực người dùng. Connector v2 xác thực backend."
+      },
+      {
+        "id": "files",
+        "label": "Kiểm dịch tệp",
+        "focus": [
+          "api",
+          "worker",
+          "seaweed",
+          "clamav",
+          "postgres"
+        ],
+        "note": "Core chỉ xác nhận tệp sạch sau khi quét và kiểm tra lại dữ liệu."
+      }
+    ],
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Ứng dụng độc lập"
+        },
+        "backend": {
+          "label": "Dịch vụ xử lý"
+        },
+        "security": {
+          "label": "Kiểm soát và xác minh"
+        },
+        "cloud": {
+          "label": "Kho đối tượng"
+        },
+        "database": {
+          "label": "Dữ liệu Core"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "schoolops",
+      "type": "external",
+      "label": "SchoolOps",
+      "sublabel": "Vận hành trường học",
+      "explanation": "SchoolOps giữ giao diện, dữ liệu và luật nghiệp vụ trường học riêng. Backend có credential Connector dành riêng cho client.",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 38,
+          "end_line": 46,
+          "label": "Ranh giới ứng dụng"
+        }
+      ],
+      "pos": [
+        34,
+        185
+      ]
+    },
+    {
+      "id": "ecotrack",
+      "type": "external",
+      "label": "Eco-Track",
+      "sublabel": "Xác minh PM2.5",
+      "explanation": "Eco-Track giữ dữ liệu môi trường và giao diện riêng. Core hỗ trợ luồng xác minh PM2.5 và đối soát kết quả khi phản hồi bị gián đoạn.",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 98,
+          "end_line": 103,
+          "label": "Ca đối soát Eco-Track"
+        },
+        {
+          "path": "docs/OLP-2026.md",
+          "line": 20,
+          "end_line": 24,
+          "label": "Ứng dụng tích hợp"
+        }
+      ],
+      "pos": [
+        332,
+        185
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "security",
+      "label": "APISIX Gateway",
+      "sublabel": "Chuyển tiếp HTTP",
+      "explanation": "Gateway áp dụng giới hạn yêu cầu và chuyển lưu lượng /api/* đến Core API. Core API xác thực client và kiểm scope Connector v2.",
+      "sources": [
+        {
+          "path": "infra/apisix/core.yaml",
+          "line": 2,
+          "end_line": 19,
+          "label": "Định tuyến và giới hạn"
+        },
+        {
+          "path": "docs/KIEN-TRUC.md",
+          "line": 17,
+          "end_line": 29,
+          "label": "Hai luồng xác thực"
+        }
+      ],
+      "pos": [
+        181,
+        351
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Sirocco Core API",
+      "sublabel": "Connector v2 · scoped",
+      "emphasis": true,
+      "explanation": "Core xác thực credential và kiểm các scope của client. Các lần ghi theo Connector v2 có thể giữ operationId ổn định để đối soát. Quét tệp theo Connector chạy trong API; worker nền phục vụ tuyến tệp của Core demo.",
+      "sources": [
+        {
+          "path": "src/server.ts",
+          "line": 68,
+          "end_line": 96,
+          "label": "Khởi tạo API và Connector"
+        },
+        {
+          "path": "src/scoped-connector.ts",
+          "line": 34,
+          "end_line": 56,
+          "label": "Xác thực client"
+        },
+        {
+          "path": "docs/CONNECTOR-CONTRACT.md",
+          "line": 46,
+          "end_line": 52,
+          "label": "Nhật ký thao tác"
+        }
+      ],
+      "pos": [
+        512,
+        351
+      ]
+    },
+    {
+      "id": "keycloak",
+      "type": "security",
+      "label": "Keycloak",
+      "sublabel": "Danh tính OIDC",
+      "explanation": "Keycloak cấp danh tính người dùng theo OIDC. Backend ứng dụng kiểm callback và token. Core dùng JWKS để xác thực JWT cho các API sử dụng danh tính người dùng.",
+      "sources": [
+        {
+          "path": "docs/IDENTITY-ONBOARDING.md",
+          "line": 49,
+          "end_line": 55,
+          "label": "Xác minh OIDC"
+        },
+        {
+          "path": "src/server.ts",
+          "line": 90,
+          "end_line": 108,
+          "label": "OIDC và JWKS"
+        },
+        {
+          "path": "docs/OLP-2026.md",
+          "line": 20,
+          "end_line": 23,
+          "label": "OIDC của hai ứng dụng"
+        }
+      ],
+      "pos": [
+        181,
+        32
+      ]
+    },
+    {
+      "id": "flowable",
+      "type": "backend",
+      "label": "Flowable",
+      "sublabel": "Điều phối BPMN",
+      "explanation": "Flowable thực thi quy trình và tác vụ. Ứng dụng triển khai BPMN theo phiên bản, gọi API của Core để khởi chạy hoặc hoàn tất tác vụ theo quyền.",
+      "sources": [
+        {
+          "path": "src/server.ts",
+          "line": 27,
+          "end_line": 36,
+          "label": "Kết nối Flowable"
+        },
+        {
+          "path": "docs/KIEN-TRUC.md",
+          "line": 31,
+          "end_line": 48,
+          "label": "Workflow và bản ghi"
+        }
+      ],
+      "pos": [
+        512,
+        530
+      ]
+    },
+    {
+      "id": "postgres",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Bản ghi · journal",
+      "explanation": "PostgreSQL lưu bản ghi theo namespace, trạng thái kiểm dịch và journal Connector. Ghi nhớ trạng thái giúp đối soát khi mất phản hồi.",
+      "sources": [
+        {
+          "path": "docs/KIEN-TRUC.md",
+          "line": 36,
+          "end_line": 45,
+          "label": "Bản ghi và journal"
+        },
+        {
+          "path": "src/foundation-files.ts",
+          "line": 213,
+          "end_line": 241,
+          "label": "Hàng đợi và trạng thái tệp"
+        }
+      ],
+      "pos": [
+        776,
+        179
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Core Worker",
+      "sublabel": "Quét nền · demo",
+      "explanation": "Worker thăm dò PostgreSQL, xử lý công việc tệp nền trong demo và cập nhật heartbeat. API Connector v2 có tuyến xác minh tệp riêng.",
+      "sources": [
+        {
+          "path": "src/worker.ts",
+          "line": 17,
+          "end_line": 41,
+          "label": "Vòng xử lý và heartbeat"
+        },
+        {
+          "path": "src/foundation-files.ts",
+          "line": 213,
+          "end_line": 241,
+          "label": "Nguồn công việc tệp"
+        },
+        {
+          "path": "docs/KIEN-TRUC.md",
+          "line": 56,
+          "end_line": 65,
+          "label": "Hai tuyến kiểm dịch"
+        }
+      ],
+      "pos": [
+        1040,
+        351
+      ]
+    },
+    {
+      "id": "seaweed",
+      "type": "cloud",
+      "label": "SeaweedFS",
+      "sublabel": "Vùng cách ly và sạch",
+      "explanation": "Core ghi tệp mới vào quarantine. Chỉ sau khi quét và xác minh đạt, Core mới cấp biên nhận cho bản sạch và cho client có quyền đọc.",
+      "sources": [
+        {
+          "path": "src/storage.ts",
+          "line": 77,
+          "end_line": 108,
+          "label": "Hai vùng lưu trữ"
+        },
+        {
+          "path": "docs/CONNECTOR-CONTRACT.md",
+          "line": 28,
+          "end_line": 31,
+          "label": "Biên nhận tệp sạch"
+        }
+      ],
+      "pos": [
+        776,
+        351
+      ]
+    },
+    {
+      "id": "clamav",
+      "type": "security",
+      "label": "ClamAV",
+      "sublabel": "Quét mã độc",
+      "explanation": "Core gửi nội dung đến ClamAV để quét. Nếu phép quét không đạt hoặc nội dung sạch chưa được xác minh, Core giữ tệp cách ly.",
+      "sources": [
+        {
+          "path": "src/scanner.ts",
+          "line": 12,
+          "end_line": 22,
+          "label": "Kết nối trình quét"
+        },
+        {
+          "path": "src/scanner.ts",
+          "line": 59,
+          "end_line": 68,
+          "label": "Gửi dữ liệu quét"
+        },
+        {
+          "path": "docs/KIEN-TRUC.md",
+          "line": 56,
+          "end_line": 65,
+          "label": "Điều kiện đọc tệp"
+        }
+      ],
+      "pos": [
+        776,
+        530
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "schoolops-gateway",
+      "from": "schoolops",
+      "to": "gateway",
+      "label": "Connector v2",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ecotrack-gateway",
+      "from": "ecotrack",
+      "to": "gateway",
+      "label": "Connector v2",
+      "variant": "emphasis"
+    },
+    {
+      "id": "schoolops-keycloak",
+      "from": "schoolops",
+      "to": "keycloak",
+      "label": "OIDC / PKCE",
+      "variant": "security"
+    },
+    {
+      "id": "ecotrack-keycloak",
+      "from": "ecotrack",
+      "to": "keycloak",
+      "label": "OIDC / PKCE",
+      "variant": "security"
+    },
+    {
+      "id": "gateway-api",
+      "from": "gateway",
+      "to": "api",
+      "label": "HTTP",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-keycloak",
+      "from": "api",
+      "to": "keycloak",
+      "label": "JWKS",
+      "variant": "security"
+    },
+    {
+      "id": "api-flowable",
+      "from": "api",
+      "to": "flowable",
+      "label": "BPMN"
+    },
+    {
+      "id": "api-postgres",
+      "from": "api",
+      "to": "postgres",
+      "label": "Bản ghi · journal"
+    },
+    {
+      "id": "api-seaweed",
+      "from": "api",
+      "to": "seaweed",
+      "label": "Tải và đọc tệp"
+    },
+    {
+      "id": "api-clamav",
+      "from": "api",
+      "to": "clamav",
+      "label": "Quét Connector"
+    },
+    {
+      "id": "worker-postgres",
+      "from": "worker",
+      "to": "postgres",
+      "label": "Việc quét",
+      "variant": "dashed"
+    },
+    {
+      "id": "worker-seaweed",
+      "from": "worker",
+      "to": "seaweed",
+      "label": "Cách ly → sạch",
+      "variant": "dashed"
+    },
+    {
+      "id": "worker-clamav",
+      "from": "worker",
+      "to": "clamav",
+      "label": "Quét nền",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Ứng dụng giữ nghiệp vụ",
+      "items": [
+        "SchoolOps và Eco-Track giữ giao diện, cơ sở dữ liệu và quy tắc nghiệp vụ riêng.",
+        "Mỗi backend đăng ký credential và scope tương ứng với dịch vụ Core cần dùng."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Hai lớp xác thực",
+      "items": [
+        "Keycloak xác thực người dùng bằng OIDC. Backend ứng dụng chịu trách nhiệm kiểm token và áp dụng vai trò nghiệp vụ.",
+        "Core xác thực backend bằng credential Connector v2 và kiểm scope cho từng yêu cầu."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Kiểm dịch và đối soát",
+      "items": [
+        "Tệp đi qua vùng cách ly. Core chỉ cấp VerifiedScanReceipt sau khi quét sạch và kiểm lại bản đã lưu.",
+        "Khi mất phản hồi, client giữ nguyên operationId và payload để đọc hoặc đối chiếu kết quả đã ghi."
+      ]
+    }
+  ]
+}

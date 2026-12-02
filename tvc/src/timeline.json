@@ -1,0 +1,38 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "bpm": 120,
+  "shots": [
+    {
+      "id": "opening", "title": "Sirocco Core", "start": 0, "duration": 4,
+      "captions": [[0, "[Nhạc điện tử]"], [1, "Sirocco Core. Một lõi, nhiều ứng dụng."]],
+      "cues": [[0.05, "air"], [1.12, "resolve"], [3.48, "riser"]]
+    },
+    {
+      "id": "routing", "title": "Hai ứng dụng chung một lõi", "start": 4, "duration": 6,
+      "captions": [[0, "SchoolOps và Eco-Track kết nối qua API."], [2.5, "Core dùng chung định danh, BPMN, bản ghi và kiểm dịch tệp."]],
+      "cues": [[0, "impact"], [1.49, "air"], [2.16, "click"], [2.71, "click"], [3.31, "click"], [4.05, "resolve"]]
+    },
+    {
+      "id": "quarantine", "title": "Một tệp qua bốn chặng", "start": 10, "duration": 7,
+      "captions": [[0, "Tệp vào vùng cách ly. ClamAV quét trước khi chuyển vùng."], [3.6, "Core đọc lại tệp sạch rồi cấp biên nhận có mã băm SHA-256."]],
+      "cues": [[0, "air"], [0.77, "click"], [1.9, "scan"], [3.8, "click"], [5.1, "resolve"]]
+    },
+    {
+      "id": "journal", "title": "Khi mất phản hồi", "start": 17, "duration": 5,
+      "captions": [[0, "Phản hồi HTTP bị gián đoạn."], [1.9, "Tra trạng thái bằng cùng operationId để đối soát kết quả."]],
+      "cues": [[0, "air"], [0.95, "cut"], [1.65, "air"], [3.38, "resolve"]]
+    },
+    {
+      "id": "onboarding", "title": "Kết nối ứng dụng mới", "start": 22, "duration": 7,
+      "captions": [[0, "Ghi hình công cụ tích hợp của Sirocco Core."], [2.5, "Chọn dịch vụ, nhận quyền và xác minh kết nối."]],
+      "cues": [[0, "air"], [1.06, "click"], [2.64, "click"], [4.91, "click"], [6.55, "riser"]]
+    },
+    {
+      "id": "closing", "title": "Sirocco Core", "start": 29, "duration": 6,
+      "captions": [[0, "[Nhạc lên cao]"], [2.5, "Khám phá kiến trúc và chạy thử Sirocco Core từ mã nguồn."]],
+      "cues": [[0, "air"], [0.77, "click"], [1.25, "riser"], [1.71, "impact"], [2.6, "resolve"]]
+    }
+  ]
+}

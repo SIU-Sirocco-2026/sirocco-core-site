@@ -1,0 +1,249 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9faff">
+  <meta name="description" content="Sirocco Core là nền tảng nguồn mở cho định danh, workflow BPMN, bản ghi và tệp có kiểm dịch, dự thi OLP Phần mềm nguồn mở 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sirocco Core — Một lõi, nhiều ứng dụng">
+  <meta property="og:description" content="Khám phá kiến trúc headless, theo dõi một tệp qua vùng kiểm dịch và kết nối ứng dụng của bạn.">
+  <meta property="og:image" content="media/sirocco-core-tvc-poster.webp">
+  <title>Sirocco Core — Một lõi, nhiều ứng dụng</title>
+  <link rel="icon" type="image/svg+xml" href="assets/sirocco-core-logo.svg">
+  <link rel="preload" href="assets/be-vietnam-pro-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="#dau-trang"><img src="assets/sirocco-core-logo.svg" alt="" width="35" height="35"> Sirocco Core</a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#kien-truc">Kiến trúc</a>
+        <a href="#luong-xu-ly">Luồng xử lý</a>
+        <a href="#ket-noi">Kết nối</a>
+      </nav>
+      <a class="button button-small button-quiet" href="https://github.com/SIU-Sirocco-2026/sirocco-core" aria-label="GitHub của Sirocco Core, cần quyền truy cập" title="Cần quyền truy cập repo Core">GitHub</a>
+    </div>
+  </header>
+  <main id="noi-dung">
+    <section class="hero" id="dau-trang" aria-labelledby="hero-title">
+      <div class="hero-atmosphere" aria-hidden="true"><div class="hero-orbit"></div></div>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title">Một lõi.<br><em>Nhiều ứng dụng.</em></h1>
+          <p>Nền tảng nguồn mở cung cấp định danh, quy trình BPMN, bản ghi và kiểm dịch tệp. Mỗi ứng dụng giữ giao diện, dữ liệu và nghiệp vụ riêng.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#ung-dung">Xem demo ứng dụng</a>
+            <a class="button button-quiet" href="#video-gioi-thieu"><span class="play-icon" aria-hidden="true"></span>Xem video giới thiệu</a>
+          </div>
+          <p class="hero-proof"><span>OLP Phần mềm nguồn mở 2026</span><span>Apache-2.0</span></p>
+        </div>
+        <figure class="network" aria-labelledby="network-title" aria-describedby="network-caption" data-route="schoolops">
+          <div class="network-head">
+            <h2 id="network-title">Sơ đồ kết nối</h2>
+            <span class="network-hint" hidden>Chọn một ứng dụng</span>
+          </div>
+          <div class="network-body">
+            <svg class="network-lines" aria-hidden="true" focusable="false">
+              <path class="link" data-input="schoolops"/>
+              <path class="link" data-input="ecotrack"/>
+              <path class="link" data-branch="0"/>
+              <path class="link" data-branch="1"/>
+              <path class="link" data-branch="2"/>
+              <path class="link" data-branch="3"/>
+              <path class="route-trace" pathLength="1"/>
+              <path class="branch-trace" pathLength="1"/>
+              <path class="branch-trace" pathLength="1"/>
+              <path class="branch-trace" pathLength="1"/>
+              <path class="branch-trace" pathLength="1"/>
+              <circle class="signal" r="3.5"/>
+            </svg>
+            <div class="network-apps">
+              <button type="button" class="network-node node-school" data-route="schoolops" aria-pressed="true" aria-controls="route-caption">
+                <svg class="node-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-5 9 5-9 5-9-5Zm4 3v4c3.5 2.5 6.5 2.5 10 0v-4m4-3v6"/></svg>
+                <span>SchoolOps<small>Vận hành trường</small></span>
+              </button>
+              <button type="button" class="network-node node-eco" data-route="ecotrack" aria-pressed="false" aria-controls="route-caption">
+                <svg class="node-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 4 4 8 5 15c1.5 6 14 4 15-11ZM5 20c2-4 5-8 10-12"/></svg>
+                <span>Eco-Track<small>Chất lượng không khí</small></span>
+              </button>
+            </div>
+            <div class="network-node node-core">
+              <img src="assets/sirocco-core-logo.svg" alt="" width="42" height="42">
+              <strong>Sirocco Core</strong>
+              <small class="gateway-label">APISIX · Connector v2</small>
+            </div>
+            <ul class="network-services" aria-label="Các dịch vụ dùng chung">
+              <li>Định danh</li><li>Workflow BPMN</li><li>Bản ghi</li><li>Kiểm dịch tệp</li>
+            </ul>
+          </div>
+          <figcaption id="network-caption"><span class="route-dot" aria-hidden="true"></span><span id="route-caption" aria-live="polite">SchoolOps dùng Core xử lý quy trình cơ sở vật chất.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="showcase shell" id="video-gioi-thieu" aria-labelledby="showcase-title">
+      <span id="tvc" class="section-anchor" aria-hidden="true"></span>
+      <div class="showcase-layout">
+        <div class="showcase-copy">
+          <h2 id="showcase-title">Sirocco Core trong hành động</h2>
+          <p>Theo dõi cách ứng dụng kết nối với Core, một tệp đi qua vùng kiểm dịch và kết quả được đối soát khi mất phản hồi.</p>
+          <details class="video-notes">
+            <summary>Nội dung video</summary>
+            <p>SchoolOps và Eco-Track kết nối với Core qua Gateway. Core quản lý định danh, quy trình BPMN, bản ghi và tệp có kiểm dịch. Phim minh họa cách cấp biên nhận tệp sạch và tra lại trạng thái bằng cùng <code>operationId</code>.</p>
+          </details>
+        </div>
+        <figure class="showcase-media">
+          <div class="video-frame" data-player>
+            <video controls playsinline preload="none" width="1920" height="1080" poster="media/sirocco-core-tvc-poster.webp" aria-label="Video giới thiệu Sirocco Core">
+              <source src="media/sirocco-core-tvc.mp4" type="video/mp4">
+              <track kind="captions" src="media/sirocco-core-tvc.vi.vtt" srclang="vi" label="Tiếng Việt">
+              <a href="media/sirocco-core-tvc.mp4">Mở video giới thiệu</a>
+            </video>
+            <button class="video-play" type="button" aria-label="Phát video giới thiệu" hidden><span class="play-icon" aria-hidden="true"></span></button>
+          </div>
+          <figcaption>35 giây · Phụ đề tiếng Việt</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="services section shell" id="kien-truc" aria-labelledby="services-title">
+      <div class="section-heading">
+        <h2 id="services-title">Bốn dịch vụ dùng chung</h2>
+        <p>Backend gọi Core qua HTTP. APISIX định tuyến yêu cầu, còn Connector v2 kiểm tra định danh ứng dụng và phạm vi quyền.</p>
+      </div>
+      <div class="service-selector" data-tabset>
+        <div class="service-tabs" aria-label="Dịch vụ của Sirocco Core">
+          <a id="tab-identity" href="#svc-identity"><span aria-hidden="true" class="service-icon identity-icon"></span>Định danh</a>
+          <a id="tab-workflow" href="#svc-workflow"><span aria-hidden="true" class="service-icon workflow-icon"></span>Workflow</a>
+          <a id="tab-records" href="#svc-records"><span aria-hidden="true" class="service-icon records-icon"></span>Bản ghi</a>
+          <a id="tab-files" href="#svc-files"><span aria-hidden="true" class="service-icon files-icon"></span>Kiểm dịch tệp</a>
+        </div>
+        <section class="service-panel tint-lilac" id="svc-identity" aria-labelledby="tab-identity">
+          <div class="service-copy"><h3>Đăng nhập chung, quyền theo ứng dụng.</h3><p class="tech-label">Keycloak · OIDC PKCE</p><p>Người dùng đăng nhập qua Keycloak. Ứng dụng ánh xạ tài khoản và vai trò trong phạm vi của mình. Backend dùng credential Connector riêng khi gọi dịch vụ Core.</p><a class="text-link" href="https://github.com/SIU-Sirocco-2026/sirocco-core/blob/main/docs/IDENTITY-ONBOARDING.md">Đọc hướng dẫn định danh</a></div>
+          <ol class="mini-diagram" aria-label="Luồng đăng nhập"><li><strong>Người dùng</strong><small>Mở ứng dụng</small></li><li><strong>Keycloak</strong><small>Đăng nhập OIDC</small></li><li><strong>Ứng dụng</strong><small>Nhận và ánh xạ vai trò</small></li></ol>
+        </section>
+        <section class="service-panel tint-blue" id="svc-workflow" aria-labelledby="tab-workflow">
+          <div class="service-copy"><h3>Chạy cùng một quy trình theo đúng phiên bản.</h3><p class="tech-label">Flowable · BPMN</p><p>Core triển khai gói BPMN theo phiên bản, khởi chạy quy trình và theo dõi tác vụ. Business Key Guard bảo vệ tính duy nhất của hồ sơ khi khởi tạo quy trình.</p><a class="text-link" href="https://github.com/SIU-Sirocco-2026/sirocco-core/blob/main/docs/WORKFLOW-VERSIONS.md">Đọc mô hình phiên bản</a></div>
+          <ol class="mini-diagram" aria-label="Vòng đời workflow"><li><strong>BPMN</strong><small>Đóng gói phiên bản</small></li><li><strong>Flowable</strong><small>Khởi chạy theo hồ sơ</small></li><li><strong>Tác vụ</strong><small>Ghi kết quả xử lý</small></li></ol>
+        </section>
+        <section class="service-panel tint-mint" id="svc-records" aria-labelledby="tab-records">
+          <div class="service-copy"><h3>Lưu bản ghi theo namespace và theo dõi lịch sử.</h3><p class="tech-label">PostgreSQL · JSON có schema</p><p>Ứng dụng đăng ký schema trong phạm vi được cấp. Khi cập nhật, <code>expectedVersion</code> giúp phát hiện xung đột và Core lưu lại lịch sử từng bản ghi.</p><a class="text-link" href="https://github.com/SIU-Sirocco-2026/sirocco-core/blob/main/docs/STRUCTURED-RECORDS.md">Đọc hợp đồng bản ghi</a></div>
+          <ol class="mini-diagram" aria-label="Luồng bản ghi"><li><strong>Schema</strong><small>Trong namespace</small></li><li><strong>Bản ghi</strong><small>Kiểm phiên bản</small></li><li><strong>Lịch sử</strong><small>Tra cứu thay đổi</small></li></ol>
+        </section>
+        <section class="service-panel tint-peach" id="svc-files" aria-labelledby="tab-files">
+          <div class="service-copy"><h3>Tệp sạch đi kèm biên nhận kiểm chứng.</h3><p class="tech-label">SeaweedFS · ClamAV</p><p>Tệp mới vào vùng cách ly. Khi nhận yêu cầu chuyển vùng qua Connector v2, Core quét tệp, xác minh lại dữ liệu trong vùng sạch rồi cấp <code>VerifiedScanReceipt</code>.</p><a class="text-link" href="#luong-xu-ly">Xem từng bước kiểm dịch</a></div>
+          <ol class="mini-diagram" aria-label="Luồng tệp sạch"><li><strong>Cách ly</strong><small>Lưu tệp thô</small></li><li><strong>ClamAV</strong><small>Quét mã độc</small></li><li><strong>Biên nhận</strong><small>SHA-256 và thông tin quét</small></li></ol>
+        </section>
+      </div>
+      <a class="text-link architecture-link" href="diagrams/kien-truc.html?theme=light">Mở sơ đồ kiến trúc chi tiết</a>
+    </section>
+
+    <section class="flow-section section" id="luong-xu-ly" aria-labelledby="flow-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="flow-title">Theo dấu một yêu cầu</h2>
+          <p>Xem Core kiểm dịch một tệp và cách Eco-Track đối soát thao tác khi phản hồi HTTP bị gián đoạn.</p>
+        </div>
+        <div class="flow-player" data-tabset>
+          <div class="flow-tabs" aria-label="Chọn luồng xử lý">
+            <a id="tab-scan" href="#flow-scan">Luồng kiểm dịch</a>
+            <a id="tab-recovery" href="#flow-recovery">Đối soát khi gián đoạn</a>
+          </div>
+          <section class="flow-panel" id="flow-scan" aria-labelledby="tab-scan" data-flow>
+            <ol class="flow-steps">
+              <li><button type="button"><span>1</span>Tiếp nhận</button><p>Backend gửi yêu cầu qua Connector v2 và tệp được đưa vào vùng cách ly trên SeaweedFS.</p></li>
+              <li><button type="button"><span>2</span>Kiểm dịch</button><p>Khi backend yêu cầu chuyển vùng, Core API đọc tệp cách ly và gọi ClamAV. Core chặn việc chuyển vùng nếu quét phát hiện mã độc.</p></li>
+              <li><button type="button"><span>3</span>Chuyển vùng</button><p>Core ghi tệp đã qua kiểm tra vào vùng sạch trên SeaweedFS và đọc lại để xác minh dữ liệu.</p></li>
+              <li><button type="button"><span>4</span>Cấp biên nhận</button><p>Core trả <code>objectKey</code>, <code>checksum</code>, <code>size</code>, <code>scanVersion</code> và <code>scannedAt</code> trong <code>VerifiedScanReceipt</code>.</p></li>
+            </ol>
+            <div class="flow-detail" hidden><p aria-live="polite"></p><button class="button button-small button-primary" type="button" data-run>Chạy minh họa</button></div>
+          </section>
+          <section class="flow-panel" id="flow-recovery" aria-labelledby="tab-recovery" data-flow>
+            <ol class="flow-steps">
+              <li><button type="button"><span>1</span>Lưu yêu cầu</button><p>Eco-Track lưu kết luận chờ và <code>operationId</code> trong outbox MongoDB trước khi gọi Core.</p></li>
+              <li><button type="button"><span>2</span>Ghi nhật ký</button><p>Core áp dụng thao tác hoàn tất tác vụ và ghi kết quả trong journal. Phản hồi HTTP bị mất giữa hai hệ thống.</p></li>
+              <li><button type="button"><span>3</span>Đối soát</button><p>Sau khi Eco-Track khởi động lại, worker dùng cùng <code>operationId</code> để đọc trạng thái đã áp dụng từ Core.</p></li>
+              <li><button type="button"><span>4</span>Chốt kết luận</button><p>Eco-Track lưu kết quả vào đúng phiếu ban đầu. Người dùng mở lại phiếu để xem kết luận đã xác nhận.</p></li>
+            </ol>
+            <div class="flow-detail" hidden><p aria-live="polite"></p><button class="button button-small button-primary" type="button" data-run>Chạy minh họa</button></div>
+          </section>
+        </div>
+        <p class="flow-note">Minh họa theo hợp đồng và kịch bản kiểm chứng của Core.</p>
+      </div>
+    </section>
+
+    <section class="case-section section shell" id="ung-dung" aria-labelledby="case-title">
+      <div class="section-heading">
+        <h2 id="case-title">Hai bài toán, cùng một lõi</h2>
+        <p>Hai ứng dụng giữ dữ liệu và nghiệp vụ của mình, đồng thời tái sử dụng các dịch vụ Core theo phạm vi được cấp.</p>
+      </div>
+      <div class="case-grid">
+        <article class="case case-school">
+          <svg class="case-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-5 9 5-9 5-9-5Zm4 3v4c3.5 2.5 6.5 2.5 10 0v-4m4-3v6"/></svg>
+          <h3>Sirocco SchoolOps</h3>
+          <p>Tiếp nhận và xử lý sự cố cơ sở vật chất ở trường. Quy trình G01 dùng Core để theo dõi tác vụ và kiểm tra biên nhận tệp sạch trước nghiệm thu.</p>
+          <ol aria-label="Quy trình minh họa SchoolOps"><li>Báo sự cố</li><li>Phân công</li><li>Nghiệm thu</li></ol>
+          <div class="case-links"><a class="text-link" href="https://schoolops.salgo.io.vn/">Mở SchoolOps</a><a class="text-link" href="https://github.com/SIU-Sirocco-2026/sirocco-schoolops/blob/main/docs/G01-V4.md">Quy trình G01</a></div>
+        </article>
+        <article class="case case-eco">
+          <svg class="case-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 4 4 8 5 15c1.5 6 14 4 15-11ZM5 20c2-4 5-8 10-12"/></svg>
+          <h3>Eco-Track</h3>
+          <p>Quan trắc chất lượng không khí và xác minh dữ liệu PM2.5. Eco-Track gửi bản chụp dữ liệu vào Core, chạy quy trình xác minh và lưu kết luận về MongoDB.</p>
+          <ol aria-label="Quy trình minh họa Eco-Track"><li>Chọn quan trắc</li><li>Xác minh</li><li>Đối soát</li></ol>
+          <div class="case-links"><a class="text-link" href="https://ecotrack.salgo.io.vn/">Mở Eco-Track</a><a class="text-link" href="https://github.com/SIU-Sirocco-2025/Eco-Track/tree/v2.0.0/integrations/sirocco">Mã tích hợp</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="integrate section shell" id="ket-noi" aria-labelledby="integrate-title">
+      <div class="section-heading">
+        <h2 id="integrate-title">Kết nối ứng dụng của bạn</h2>
+        <p>Một backend gọi được HTTP có thể chọn dịch vụ cần dùng và kiểm tra kết nối trước khi gửi dữ liệu nghiệp vụ.</p>
+      </div>
+      <ol class="integration-steps">
+        <li><span class="step-index" aria-hidden="true">01</span><div><h3>Chuẩn bị gói tích hợp</h3><p>Chọn dịch vụ và phạm vi quyền. Tạo manifest với mã ứng dụng và contract 2.0. Thêm BPMN nếu dùng quy trình riêng.</p></div></li>
+        <li><span class="step-index" aria-hidden="true">02</span><div><h3>Cấp quyền cho backend</h3><p>Quản trị Core cấp client riêng và bàn giao credential qua kênh riêng. Backend giữ bí mật trong môi trường máy chủ.</p></div></li>
+        <li><span class="step-index" aria-hidden="true">03</span><div><h3>Kiểm tra trước khi ghi</h3><p>Chạy kiểm tra qua Gateway để xác nhận contract, client và các quyền cần thiết. Đối chiếu kết quả trước khi đưa vào sử dụng.</p></div></li>
+      </ol>
+      <div class="actions">
+        <a class="button button-primary" href="https://github.com/SIU-Sirocco-2026/sirocco-core/tree/main/tools/sirocco-integration-guide">Công cụ tích hợp</a>
+        <a class="button button-quiet" href="https://github.com/SIU-Sirocco-2026/sirocco-core/blob/main/docs/openapi.yaml">Hợp đồng OpenAPI</a>
+      </div>
+      <p class="access-note">Các tài liệu trên GitHub của Core yêu cầu quyền truy cập repo.</p>
+    </section>
+
+    <section class="quickstart section" id="chay-thu" aria-labelledby="quickstart-title">
+      <div class="shell quickstart-layout">
+        <div class="quickstart-copy">
+          <h2 id="quickstart-title">Chạy thử từ mã nguồn</h2>
+          <p>Chuẩn bị Git, Docker Compose ở chế độ Linux containers và Node.js theo <code>.nvmrc</code>. Chạy các lệnh từ thư mục Core để kiểm tra OIDC, workflow và tải tệp qua vùng cách ly.</p>
+          <div class="actions"><a class="button button-primary" href="https://github.com/SIU-Sirocco-2026/sirocco-core/releases/tag/v0.2.2">Bản phát hành v0.2.2</a><a class="button button-quiet" href="https://github.com/SIU-Sirocco-2026/sirocco-core/blob/main/docs/OLP-2026.md">Hồ sơ dự thi OLP</a></div>
+          <p class="access-note">Tải mã nguồn và bản phát hành cần quyền truy cập repo Core.</p>
+        </div>
+        <div class="terminal">
+          <div class="terminal-head"><span>Terminal</span><button type="button" class="copy-button" data-copy hidden>Sao chép lệnh</button></div>
+          <pre tabindex="0"><code id="quickstart-code">git clone https://github.com/SIU-Sirocco-2026/sirocco-core.git
+cd sirocco-core
+corepack enable
+pnpm install --frozen-lockfile
+pnpm demo:init
+pnpm demo:up
+pnpm demo:verify</code></pre>
+          <p class="copy-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><a class="brand" href="#dau-trang"><img src="assets/sirocco-core-logo.svg" alt="" width="32" height="32"> Sirocco Core</a><p>Team Sirocco · OLP Phần mềm nguồn mở 2026</p><p>Hai bản demo ứng dụng mở công khai. Kho Core và SchoolOps trên GitHub yêu cầu quyền truy cập.</p></div>
+      <nav aria-label="Liên kết tài liệu"><a href="https://github.com/SIU-Sirocco-2026/sirocco-core">Mã nguồn</a><a href="https://github.com/SIU-Sirocco-2026/sirocco-core/tree/main/docs">Tài liệu</a><a href="https://github.com/SIU-Sirocco-2026/sirocco-core/blob/main/LICENSE">Apache-2.0</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
