@@ -13,8 +13,8 @@
   <title>Sirocco Core — Một lõi, nhiều ứng dụng</title>
   <link rel="icon" type="image/svg+xml" href="assets/sirocco-core-logo.svg">
   <link rel="preload" href="assets/be-vietnam-pro-bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261202">
+  <script src="site.js?v=20261202" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#noi-dung">Đến nội dung</a>
@@ -202,19 +202,115 @@
 
     <section class="integrate section shell" id="ket-noi" aria-labelledby="integrate-title">
       <div class="section-heading">
-        <h2 id="integrate-title">Kết nối ứng dụng của bạn</h2>
-        <p>Một backend gọi được HTTP có thể chọn dịch vụ cần dùng và kiểm tra kết nối trước khi gửi dữ liệu nghiệp vụ.</p>
+        <h2 id="integrate-title">Kết nối ứng dụng qua giao diện web</h2>
+        <p>Tạo gói tích hợp trên máy bạn, nhận khóa từ người vận hành Core rồi kiểm tra kết nối từ chính môi trường chạy backend.</p>
       </div>
-      <ol class="integration-steps">
-        <li><span class="step-index" aria-hidden="true">01</span><div><h3>Chuẩn bị gói tích hợp</h3><p>Chọn dịch vụ và phạm vi quyền. Tạo manifest với mã ứng dụng và contract 2.0. Thêm BPMN nếu dùng quy trình riêng.</p></div></li>
-        <li><span class="step-index" aria-hidden="true">02</span><div><h3>Cấp quyền cho backend</h3><p>Quản trị Core cấp client riêng và bàn giao credential qua kênh riêng. Backend giữ bí mật trong môi trường máy chủ.</p></div></li>
-        <li><span class="step-index" aria-hidden="true">03</span><div><h3>Kiểm tra trước khi ghi</h3><p>Chạy kiểm tra qua Gateway để xác nhận contract, client và các quyền cần thiết. Đối chiếu kết quả trước khi đưa vào sử dụng.</p></div></li>
-      </ol>
-      <div class="actions">
-        <a class="button button-primary" href="https://github.com/SIU-Sirocco-2026/sirocco-core/tree/main/tools/sirocco-integration-guide">Công cụ tích hợp</a>
-        <a class="button button-quiet" href="https://github.com/SIU-Sirocco-2026/sirocco-core/blob/main/docs/openapi.yaml">Hợp đồng OpenAPI</a>
+
+      <div class="guide-launch">
+        <div class="guide-launch-head">
+          <div>
+            <h3>Mở công cụ trên máy bạn</h3>
+            <p id="guide-local-note">Cần mã nguồn Core, Node.js 22.16+ và pnpm. Chạy công cụ trước khi mở địa chỉ cục bộ.</p>
+          </div>
+          <a class="button button-primary" href="http://127.0.0.1:4178/" target="_blank" rel="noopener noreferrer" aria-describedby="guide-local-note">Mở công cụ cục bộ</a>
+        </div>
+        <details class="guide-details">
+          <summary>Xem lệnh khởi động</summary>
+          <p>Từ thư mục gốc của <a class="text-link" href="https://github.com/SIU-Sirocco-2026/sirocco-core">repo Sirocco Core</a>, chạy các lệnh sau. Giữ terminal mở trong lúc dùng công cụ.</p>
+          <div class="terminal" data-command>
+            <div class="terminal-head"><span>Terminal · repo Core</span><button type="button" class="copy-button" data-copy="guide-start-code" hidden>Sao chép lệnh</button></div>
+            <pre tabindex="0"><code id="guide-start-code">pnpm install --frozen-lockfile
+cd tools/sirocco-integration-guide
+npm ci
+npm run build
+npm start</code></pre>
+            <p class="copy-status" role="status"></p>
+          </div>
+        </details>
       </div>
-      <p class="access-note">Các tài liệu trên GitHub của Core yêu cầu quyền truy cập repo.</p>
+
+      <div class="guide-workspace" data-tabset>
+        <nav class="guide-tabs" aria-label="Các bước kết nối qua web">
+          <a id="tab-cau-hinh" href="#ket-noi-cau-hinh"><span aria-hidden="true">1</span> Cấu hình</a>
+          <a id="tab-ban-giao" href="#ket-noi-ban-giao"><span aria-hidden="true">2</span> Bàn giao quyền</a>
+          <a id="tab-kiem-tra" href="#ket-noi-kiem-tra"><span aria-hidden="true">3</span> Kiểm tra</a>
+        </nav>
+
+        <section class="guide-panel" id="ket-noi-cau-hinh" aria-labelledby="tab-cau-hinh">
+          <div class="guide-instructions">
+            <h3>Chọn dịch vụ và điền thông tin</h3>
+            <ol class="guide-instructions-list">
+              <li>Chọn <strong>Quy trình</strong>, <strong>Tệp và kiểm dịch</strong> hoặc <strong>Bản ghi</strong> theo nhu cầu của backend.</li>
+              <li>Nhập <strong>Mã ứng dụng</strong>, ví dụ <code>quan-ly-thiet-bi</code>. Dùng cùng mã này khi đề nghị cấp khóa.</li>
+              <li>Dán <strong>URL Connector qua Gateway</strong> do người vận hành cung cấp. URL kết thúc bằng <code>/api/core/connector</code> và dùng HTTPS khi Gateway ở máy khác.</li>
+              <li>Nhấn <strong>Tiếp tục đến bàn giao</strong> để xem quyền cần cấp.</li>
+            </ol>
+            <p class="guide-tip">Nút <strong>Điền cấu hình mẫu</strong> dùng Gateway sandbox mặc định. Để kết nối thật, dùng URL mà backend của bạn truy cập được.</p>
+          </div>
+          <figure class="guide-screen">
+            <a href="assets/ket-noi-cau-hinh.webp" target="_blank" rel="noopener" aria-label="Mở ảnh màn hình Cấu hình ứng dụng">
+              <img src="assets/ket-noi-cau-hinh.webp" alt="Giao diện Cấu hình ứng dụng với dịch vụ Quy trình, mã quan-ly-thiet-bi và URL Gateway ví dụ đã điền." width="987" height="884" loading="lazy" decoding="async">
+              <span>Mở ảnh đầy đủ</span>
+            </a>
+            <figcaption>Màn hình Cấu hình ứng dụng với dữ liệu ví dụ.</figcaption>
+          </figure>
+        </section>
+
+        <section class="guide-panel" id="ket-noi-ban-giao" aria-labelledby="tab-ban-giao">
+          <div class="guide-instructions">
+            <h3>Cấp quyền và tải gói kết nối</h3>
+            <ol class="guide-instructions-list">
+              <li>Mở <strong>Xem lệnh cấp và giới hạn quyền</strong>. Gửi mã ứng dụng và danh sách quyền hiển thị cho người vận hành Core.</li>
+              <li>Người vận hành cấp khóa cho đúng mã ứng dụng và gửi qua kênh riêng.</li>
+              <li>Nhấn <strong>Tải gói kết nối (.zip)</strong> và giải nén gói tại nơi backend chạy.</li>
+              <li>Sao chép <code>.env.example</code> thành <code>.env</code>. Đặt khóa vào <code>CORE_CONNECTOR_TOKEN</code> ở backend rồi nhấn <strong>Tiếp tục đến kiểm tra</strong> trên web.</li>
+            </ol>
+            <p class="guide-tip">Gói ZIP chứa cấu hình, manifest và lệnh kiểm. Giữ khóa trên backend. Giao diện web không cần nhận khóa.</p>
+          </div>
+          <figure class="guide-screen">
+            <a href="assets/ket-noi-ban-giao.webp" target="_blank" rel="noopener" aria-label="Mở ảnh màn hình Bàn giao quyền và gói tích hợp">
+              <img src="assets/ket-noi-ban-giao.webp" alt="Giao diện Bàn giao hiển thị quyền workflow.read, workflow.start và workflow.complete, mục xem lệnh cấp quyền và nút tải ZIP." width="987" height="765" loading="lazy" decoding="async">
+              <span>Mở ảnh đầy đủ</span>
+            </a>
+            <figcaption>Màn hình Bàn giao quyền và gói tích hợp.</figcaption>
+          </figure>
+        </section>
+
+        <section class="guide-panel" id="ket-noi-kiem-tra" aria-labelledby="tab-kiem-tra">
+          <div class="guide-instructions">
+            <h3>Kiểm trên backend, đọc kết quả trên web</h3>
+            <p>Chạy lệnh dưới đây từ thư mục ZIP đã giải nén, trong môi trường mà backend sẽ sử dụng.</p>
+            <div class="terminal" data-command>
+              <div class="terminal-head"><span>Terminal · backend</span><button type="button" class="copy-button" data-copy="guide-check-code" hidden>Sao chép lệnh</button></div>
+              <pre tabindex="0"><code id="guide-check-code">node --env-file-if-exists=.env check.cjs</code></pre>
+              <p class="copy-status" role="status"></p>
+            </div>
+            <p>Trong bước <strong>Kiểm tra</strong>, nhấn <strong>Mở receipt.json</strong> rồi chọn biên nhận do lệnh vừa tạo. <strong>Kết nối đạt</strong> xác nhận quyền và độ sẵn sàng của dịch vụ đã chọn. Kết quả chạy workflow mẫu được hiển thị riêng.</p>
+            <details class="guide-details guide-troubleshooting">
+              <summary>Nếu kiểm tra chưa đạt</summary>
+              <ul>
+                <li>Nếu gặp <strong>lỗi mạng</strong>, kiểm tra URL, DNS và TLS từ máy backend.</li>
+                <li>Nếu <strong>sai khóa hoặc thiếu quyền</strong>, đối chiếu mã ứng dụng và quyền cần cấp với người vận hành Core.</li>
+              </ul>
+            </details>
+          </div>
+          <figure class="guide-screen">
+            <a href="assets/ket-noi-kiem-tra.webp" target="_blank" rel="noopener" aria-label="Mở ảnh màn hình Kiểm tra từ backend">
+              <img src="assets/ket-noi-kiem-tra.webp" alt="Giao diện Kiểm tra hiển thị Kết nối đạt sau khi mở receipt.json mẫu. Tác vụ BPMN mẫu vẫn chưa chạy." width="987" height="870" loading="lazy" decoding="async">
+              <span>Mở ảnh đầy đủ</span>
+            </a>
+            <figcaption>Màn hình Kiểm tra với biên nhận minh họa.</figcaption>
+          </figure>
+        </section>
+      </div>
+      <div class="guide-resources">
+        <p>Tài liệu GitHub cần quyền truy cập repo Core.</p>
+        <ul>
+          <li><a class="text-link" href="https://github.com/SIU-Sirocco-2026/sirocco-core/tree/main/tools/sirocco-integration-guide">Mã nguồn công cụ</a></li>
+          <li><a class="text-link" href="https://github.com/SIU-Sirocco-2026/sirocco-core/blob/main/docs/IDENTITY-ONBOARDING.md">Hướng dẫn SSO</a></li>
+          <li><a class="text-link" href="https://github.com/SIU-Sirocco-2026/sirocco-core/blob/main/docs/openapi.yaml">Hợp đồng OpenAPI</a></li>
+        </ul>
+      </div>
     </section>
 
     <section class="quickstart section" id="chay-thu" aria-labelledby="quickstart-title">
@@ -225,8 +321,8 @@
           <div class="actions"><a class="button button-primary" href="https://github.com/SIU-Sirocco-2026/sirocco-core/releases/tag/v0.2.2">Bản phát hành v0.2.2</a><a class="button button-quiet" href="https://github.com/SIU-Sirocco-2026/sirocco-core/blob/main/docs/OLP-2026.md">Hồ sơ dự thi OLP</a></div>
           <p class="access-note">Tải mã nguồn và bản phát hành cần quyền truy cập repo Core.</p>
         </div>
-        <div class="terminal">
-          <div class="terminal-head"><span>Terminal</span><button type="button" class="copy-button" data-copy hidden>Sao chép lệnh</button></div>
+        <div class="terminal" data-command>
+          <div class="terminal-head"><span>Terminal</span><button type="button" class="copy-button" data-copy="quickstart-code" hidden>Sao chép lệnh</button></div>
           <pre tabindex="0"><code id="quickstart-code">git clone https://github.com/SIU-Sirocco-2026/sirocco-core.git
 cd sirocco-core
 corepack enable

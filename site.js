@@ -274,10 +274,9 @@ function installFlow(flow) {
   }
 }
 
-function installCopy() {
-  const button = document.querySelector("[data-copy]");
-  const code = document.querySelector("#quickstart-code");
-  const status = document.querySelector(".copy-status");
+function installCopy(button) {
+  const code = document.getElementById(button.dataset.copy);
+  const status = button.closest("[data-command]").querySelector(".copy-status");
   if (!navigator.clipboard || !code) return;
 
   button.hidden = false;
@@ -300,4 +299,4 @@ installNetwork();
 document.querySelectorAll("[data-player]").forEach(installPlayer);
 document.querySelectorAll("[data-tabset]").forEach(installTabset);
 document.querySelectorAll("[data-flow]").forEach(installFlow);
-installCopy();
+document.querySelectorAll("[data-copy]").forEach(installCopy);

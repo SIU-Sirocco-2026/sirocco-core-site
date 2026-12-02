@@ -210,11 +210,43 @@ button.network-node:hover { border-color: #a691c9; box-shadow: 0 7px 16px #37236
 .video-notes summary { cursor: pointer; font-weight: 650; width: fit-content; min-height: 2.75rem; align-content: center; }
 .video-notes p { color: var(--muted); margin-top: .2rem; font-size: .94rem; }
 
-.integration-steps { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.2rem 2rem; padding: 0; counter-reset: integration; margin-bottom: 1.65rem; }
-.integration-steps li { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: .68rem; border-top: 1px solid #bdb1dd; padding-top: .93rem; }
-.step-index { font: 700 1.28rem/1.2 var(--display); color: #6546b0; font-variant-numeric: tabular-nums; }
-.integration-steps h3 { font-size: 1.12rem; margin-bottom: .3rem; }
-.integration-steps p { color: var(--muted); }
+.guide-launch { margin-bottom: 1.25rem; padding: clamp(1rem, 2.2vw, 1.65rem) clamp(1rem, 3vw, 2rem); background: #f0ecfc; border: 1px solid #ded5f5; border-radius: var(--radius-panel); }
+.guide-launch-head { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; justify-content: space-between; }
+.guide-launch-head h3 { font-size: 1.24rem; }
+.guide-launch-head p { margin-top: .3rem; color: var(--muted); }
+.guide-details summary { width: fit-content; min-height: 2.75rem; padding-block: .53rem; color: var(--purple-deep); font-weight: 700; cursor: pointer; }
+.guide-details summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.guide-details > p, .guide-details > ul { color: var(--muted); }
+.guide-launch .terminal { max-width: 42rem; margin-top: .75rem; }
+.guide-workspace { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-panel); box-shadow: var(--lift); }
+.guide-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: .42rem .65rem 0; border-bottom: 1px solid var(--line); }
+.guide-tabs a { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.45rem; padding: .5rem .4rem; border-bottom: 1px solid transparent; border-radius: .65rem .65rem 0 0; color: var(--muted); font-weight: 700; line-height: 1.2; text-decoration: none; transition: background-color 170ms, color 170ms, border-color 170ms; }
+.guide-tabs a:focus-visible { outline-offset: -4px; }
+.guide-tabs a:hover { color: var(--purple-deep); background: #f6f3ff; }
+.guide-tabs a[aria-selected="true"] { border-bottom-color: var(--purple); color: var(--purple-deep); background: var(--lilac); }
+.guide-tabs span { display: grid; place-items: center; flex: 0 0 1.6rem; height: 1.6rem; border: 1px solid #d5c9ef; border-radius: 50%; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.guide-tabs a[aria-selected="true"] span { color: var(--paper); background: var(--purple); border-color: var(--purple); }
+.guide-panel { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(1.05rem, 3.1vw, 2.6rem); align-items: start; padding: clamp(1rem, 3.2vw, 2.5rem); }
+.guide-panel:focus-visible { outline-offset: -4px; }
+.guide-panel:not([hidden]) + .guide-panel:not([hidden]) { border-top: 1px solid var(--line); }
+.guide-instructions { display: grid; gap: .86rem; min-width: 0; }
+.guide-instructions h3 { font-size: clamp(1.28rem, 2.05vw, 1.75rem); }
+.guide-instructions p, .guide-instructions-list { color: var(--muted); }
+.guide-instructions-list { display: grid; gap: .6rem; padding-inline-start: 1.34em; }
+.guide-instructions-list li::marker { color: var(--purple); font-weight: 700; }
+.guide-instructions strong { color: var(--ink); }
+.guide-tip { padding: .75rem .9rem; background: #edf7f4; border-radius: .75rem; }
+.guide-instructions .terminal pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.guide-troubleshooting { border-top: 1px solid var(--line); }
+.guide-troubleshooting ul { padding-inline-start: 1.2rem; }
+.guide-screen { align-self: start; }
+.guide-screen a { display: block; padding: .65rem .65rem 0; border: 1px solid var(--line); border-radius: .85rem; background: #f7faf8; color: var(--purple-deep); text-decoration: none; transition: border-color 170ms; }
+.guide-screen a:hover { border-color: var(--purple); }
+.guide-screen img { width: 100%; height: auto; }
+.guide-screen a span { display: block; padding-block: .6rem; text-align: right; font-size: .9rem; font-weight: 700; text-decoration: underline; }
+.guide-screen figcaption { margin-top: .45rem; color: var(--muted); font-size: .92rem; }
+.guide-resources { display: flex; flex-wrap: wrap; gap: .45rem 1rem; justify-content: space-between; margin-top: 1rem; color: var(--muted); font-size: .93rem; }
+.guide-resources ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; padding: 0; list-style: none; }
 .access-note, .quickstart-copy > .access-note { margin-block: .65rem 0; color: var(--muted); font-size: .9rem; }
 .quickstart { background: linear-gradient(155deg, #f8f5ff, #f0ecfc); border-top: 1px solid #e8e0f6; }
 .terminal { overflow: hidden; border-radius: 1rem; background: #211b41; color: #f5efff; box-shadow: 0 12px 34px #35236030; }
@@ -242,7 +274,8 @@ button.network-node:hover { border-color: #a691c9; box-shadow: 0 7px 16px #37236
   .network { max-width: 42rem; }
   .section-heading { align-items: start; gap: .75rem; }
   .service-panel { grid-template-columns: minmax(0,1fr); min-height: 0; gap: 1.2rem; }
-  .integration-steps { grid-template-columns: minmax(0,1fr); gap: .85rem; }
+  .guide-panel { grid-template-columns: minmax(0, 1fr); }
+  .guide-screen { width: min(100%, 40rem); }
   .showcase-copy h2 { max-width: 18ch; }
   .quickstart-copy h2 { text-wrap: initial; }
 }
@@ -274,6 +307,9 @@ button.network-node:hover { border-color: #a691c9; box-shadow: 0 7px 16px #37236
   .case-grid { grid-template-columns: minmax(0,1fr); }
   .mini-diagram li { min-height: 5.6rem; font-size: .91rem; }
   .mini-diagram small { font-size: .75rem; }
+  .guide-tabs { padding-inline: .28rem; }
+  .guide-tabs a { gap: .3rem; padding-inline: .18rem; font-size: .92rem; }
+  .guide-tabs span { flex-basis: 1.35rem; height: 1.35rem; font-size: .78rem; }
 }
 @media (max-width: 365px) {
   .network-hint { font-size: .81rem; }
