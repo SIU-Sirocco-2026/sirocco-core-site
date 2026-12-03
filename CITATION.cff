@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Website Sirocco Core"
+message: "Nếu bạn sử dụng hoặc tham chiếu trang giới thiệu Sirocco Core, vui lòng trích dẫn theo thông tin dưới đây."
+type: software
+authors:
+  - name: "SIU Sirocco"
+    affiliation: "Saigon International University (SIU)"
+repository-code: "https://github.com/SIU-Sirocco-2026/sirocco-core-site"
+url: "https://core.salgo.io.vn"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-03"
+keywords:
+  - sirocco-core
+  - dx-os
+  - open-source
+  - landing-page
+  - olp-2026
