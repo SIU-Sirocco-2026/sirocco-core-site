@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Báo lỗi giao diện hoặc tài nguyên
+description: Báo lỗi hiển thị, liên kết hỏng, phụ đề/video hoặc lỗi dựng bản tĩnh của website Sirocco Core.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Mô tả lỗi
+      description: Nêu rõ trang/mục gặp lỗi, kết quả thực tế và kết quả mong đợi.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      placeholder: |
+        1. Mở https://core.salgo.io.vn hoặc chạy npm run build
+        2. Thực hiện thao tác...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Trình duyệt / Hệ điều hành / Phiên bản Node.js
+      placeholder: "Chrome 131 / Windows 11 / Node.js 22.16.0"

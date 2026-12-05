@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import React from "react";
 import { Composition, registerRoot } from "remotion";
 import { duration, fps, height, width } from "./motion-scenes";

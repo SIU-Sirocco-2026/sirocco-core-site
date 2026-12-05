@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+blank_issues_enabled: false
+contact_links:
+  - name: Báo lỗ hổng bảo mật (riêng tư)
+    url: https://github.com/SIU-Sirocco-2026/sirocco-core-site/blob/main/SECURITY.md
+    about: Gửi báo cáo bảo mật qua kênh riêng tư thay vì mở Issue công khai.
+  - name: Lỗi liên quan tới nền tảng Sirocco Core (API / Gateway / Workflow)
+    url: https://github.com/SIU-Sirocco-2026/sirocco-core/issues
+    about: Mở Issue tại kho sirocco-core cho các vấn đề của lõi nền tảng.

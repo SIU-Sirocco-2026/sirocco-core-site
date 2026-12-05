@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import { Film } from "./Film";
 import { duration, fps, height, scenes, shots, width } from "./motion-scenes";
 

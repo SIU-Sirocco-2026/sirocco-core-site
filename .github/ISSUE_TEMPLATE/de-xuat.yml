@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Đề xuất cải tiến nội dung hoặc trình diễn
+description: Đề xuất bổ sung minh họa tương tác, sơ đồ kiến trúc, phụ đề hoặc cải thiện khả năng tiếp cận.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Nội dung đề xuất
+      description: Nêu mục tiêu, thành phần bị ảnh hưởng và lợi ích cho người xem/nhà phát triển.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Liên kết hoặc tài liệu liên quan
+      description: Ví dụ phiên bản Sirocco Core, SchoolOps hoặc Eco-Track tương ứng.
