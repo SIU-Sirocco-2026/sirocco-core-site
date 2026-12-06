@@ -6,13 +6,22 @@ path = [
   ".nvmrc",
   ".gitattributes",
   ".gitignore",
+  "CITATION.cff",
+  "assets/ket-noi-ban-giao.webp",
+  "assets/ket-noi-cau-hinh.webp",
+  "assets/ket-noi-kiem-tra.webp",
+  "assets/sirocco-core-logo.svg",
   "diagrams/kien-truc.architecture.json",
   "media/sirocco-core-tvc.vi.vtt",
+  "media/sirocco-core-tvc.mp4",
+  "media/sirocco-core-tvc-khong-nhac.mp4",
+  "media/sirocco-core-tvc-poster.webp",
   "tvc/.gitignore",
   "tvc/package.json",
   "tvc/package-lock.json",
   "tvc/tsconfig.json",
-  "tvc/src/timeline.json"
+  "tvc/src/timeline.json",
+  "tvc/source/onboarding-motion.mp4"
 ]
 SPDX-FileCopyrightText = "2026 Team Sirocco và các cộng tác viên Sirocco Core"
 SPDX-License-Identifier = "Apache-2.0"
