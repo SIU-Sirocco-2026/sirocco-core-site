@@ -33,3 +33,14 @@ test("Bản dựng giữ phụ đề, video và sơ đồ", async () => {
   }
   assert.match(await readFile(new URL("media/sirocco-core-tvc.vi.vtt", published), "utf8"), /^WEBVTT\r?\n/);
 });
+
+test("Trang có mục Về chúng tôi với đầy đủ thông tin công khai của đội SIU Sirocco", () => {
+  assert.match(html, /id="ve-chung-toi"/);
+  assert.match(html, /href="#ve-chung-toi"/);
+  assert.match(html, /Thái Hồ Phú Gia/);
+  assert.match(html, /Bùi Lê Hồng Tâm/);
+  assert.match(html, /Huỳnh Ngọc Như Ý/);
+  assert.match(html, /Nguyễn Đặng Thế Vinh/);
+  assert.match(html, /SIU-Sirocco-2026\/sirocco-core/);
+  assert.doesNotMatch(html, /\bMSSV\b/i);
+});
